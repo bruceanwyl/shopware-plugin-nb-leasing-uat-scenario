@@ -1,0 +1,33 @@
+{
+    "name": "nb/leasing-uat-scenario",
+    "description": "Leasing UAT scenario fixtures and reset/seed commands (dev/UAT only)",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "shopware/core": "~6.7.0",
+        "nb/leasing": "^0.1.0",
+        "nb/estate": "^1.0.0",
+        "nb/estate-demo-data": "^1.0.0"
+    },
+    "suggest": {
+        "nb/leasing-demo-data": "Required for uat-lease-* seed scenarios (not uat-lease-hbr-001 reset)"
+    },
+    "extra": {
+        "shopware-plugin-class": "Nb\\LeasingUatScenario\\NbLeasingUatScenario",
+        "label": {
+            "en-GB": "NB Leasing UAT Scenarios",
+            "de-DE": "NB Leasing UAT-Szenarien"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Nb\\LeasingUatScenario\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nb\\LeasingUatScenario\\Tests\\": "tests/"
+        }
+    }
+}

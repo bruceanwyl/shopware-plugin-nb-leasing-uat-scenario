@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <service id="Nb\LeasingUatScenario\Scenario\LeaseUatScenarioRegistry"/>
+
+        <service id="Nb\LeasingUatScenario\Scenario\LeaseUatProductNumberRangeResetter">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+
+        <service id="Nb\LeasingUatScenario\Scenario\LeaseUatScenarioResetService">
+            <argument type="service" id="nb_lease_cart_lock.repository"/>
+            <argument type="service" id="nb_lease_booking.repository"/>
+            <argument type="service" id="order.repository"/>
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="nb_estate_daily_occupancy.repository"/>
+            <argument type="service" id="nb_estate_resource_pool.repository"/>
+            <argument type="service" id="Nb\LeasingUatScenario\Scenario\LeaseUatProductNumberRangeResetter"/>
+        </service>
+
+        <service id="Nb\LeasingUatScenario\Scenario\LeaseUatScenarioRunner">
+            <argument type="service" id="Nb\LeasingUatScenario\Scenario\LeaseUatScenarioRegistry"/>
+            <argument type="service" id="Nb\LeasingUatScenario\Scenario\LeaseUatScenarioResetService"/>
+            <argument type="service" id="Nb\LeasingDemoData\Demo\LeaseFixtureLoader" on-invalid="null"/>
+            <argument type="service" id="Nb\Leasing\Installer\NbLeasingCatalogMetadataInstaller"/>
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="sales_channel.repository"/>
+            <argument type="service" id="tax.repository"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="Nb\LeasingDemoData\Demo\DemoLeaseSeeder" on-invalid="null"/>
+            <argument type="service" id="Nb\RealEstateDemoData\Demo\EstateSiteLocationSeeder" on-invalid="null"/>
+        </service>
+
+        <service id="Nb\LeasingUatScenario\Command\RunLeaseUatScenarioCommand">
+            <argument type="service" id="Nb\LeasingUatScenario\Scenario\LeaseUatScenarioRegistry"/>
+            <argument type="service" id="Nb\LeasingUatScenario\Scenario\LeaseUatScenarioRunner"/>
+            <argument>%kernel.environment%</argument>
+            <tag name="console.command"/>
+        </service>
+    </services>
+</container>

@@ -1,0 +1,7 @@
+{
+    "id": "uat-lease-hbr-002",
+    "leaseUatId": "LeaseUat-HBR-002",
+    "title": "HBR-002 — baseline lease for add-ons and deposit modes",
+    "mode": "reset-and-seed",
+    "listingSlug": "uat-lease-002"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "uat-lease-004",
+    "leaseUatId": "LeaseUat-004",
+    "title": "Monthly mid-month lease — pro-rata schedule edges (reuses uat-lease-003 fixture)",
+    "mode": "reset-and-seed",
+    "listingSlug": "uat-lease-003"
+}

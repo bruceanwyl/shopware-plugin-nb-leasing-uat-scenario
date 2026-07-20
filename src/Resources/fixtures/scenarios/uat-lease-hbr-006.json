@@ -1,0 +1,7 @@
+{
+    "id": "uat-lease-hbr-006",
+    "leaseUatId": "LeaseUat-HBR-006",
+    "title": "HBR-006 — single-token paid occupancy mutex",
+    "mode": "reset-and-seed",
+    "listingSlug": "uat-lease-010"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "uat-lease-hbr-007a",
+    "leaseUatId": "LeaseUat-HBR-007a",
+    "title": "HBR-007 Part A — multi-unit pool (12 tokens, 1 required)",
+    "mode": "reset-and-seed",
+    "listingSlug": "uat-lease-010b"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "uat-lease-hbr-004",
+    "leaseUatId": "LeaseUat-HBR-004",
+    "title": "HBR-004 — maintenance buffer and manual closures",
+    "mode": "reset-and-seed",
+    "listingSlug": "uat-lease-006"
+}

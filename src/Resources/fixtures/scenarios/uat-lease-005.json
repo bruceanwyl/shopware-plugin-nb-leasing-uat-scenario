@@ -1,0 +1,7 @@
+{
+    "id": "uat-lease-005",
+    "leaseUatId": "LeaseUat-005",
+    "title": "Full calendar month inside lease at monthly_rate (reuses uat-lease-003 fixture)",
+    "mode": "reset-and-seed",
+    "listingSlug": "uat-lease-003"
+}

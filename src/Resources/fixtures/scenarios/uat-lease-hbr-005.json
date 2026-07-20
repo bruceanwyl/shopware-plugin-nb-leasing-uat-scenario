@@ -1,0 +1,7 @@
+{
+    "id": "uat-lease-hbr-005",
+    "leaseUatId": "LeaseUat-HBR-005",
+    "title": "HBR-005 — soft lock, owned checkout, payment and finish",
+    "mode": "reset-and-seed",
+    "listingSlug": "uat-lease-013"
+}

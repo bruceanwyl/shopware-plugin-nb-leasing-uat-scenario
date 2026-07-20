@@ -1,0 +1,7 @@
+{
+    "id": "uat-lease-hbr-003",
+    "leaseUatId": "LeaseUat-HBR-003",
+    "title": "HBR-003 — inclusive day and monthly quote paths",
+    "mode": "reset-and-seed",
+    "listingSlug": "uat-lease-003"
+}

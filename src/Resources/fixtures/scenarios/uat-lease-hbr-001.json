@@ -1,0 +1,6 @@
+{
+    "id": "uat-lease-hbr-001",
+    "leaseUatId": "LeaseUat-HBR-001",
+    "title": "HBR-001 — reset to clean lease UAT baseline (no products)",
+    "mode": "reset"
+}
