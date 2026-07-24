@@ -32,6 +32,7 @@
             <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
             <argument type="service" id="Nb\LeasingDemoData\Demo\DemoLeaseSeeder" on-invalid="null"/>
             <argument type="service" id="Nb\RealEstateDemoData\Demo\EstateSiteLocationSeeder" on-invalid="null"/>
+            <argument type="service" id="Nb\RealEstateDemoData\Demo\EstateSleepingSpaceSeeder" on-invalid="null"/>
         </service>
 
         <service id="Nb\LeasingUatScenario\Command\RunLeaseUatScenarioCommand">

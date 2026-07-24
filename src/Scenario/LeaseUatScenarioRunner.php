@@ -8,6 +8,7 @@ use Nb\LeasingDemoData\Demo\DemoSeedSalesChannelIds;
 use Nb\LeasingDemoData\Demo\DemoSeedShopContext as LeaseDemoSeedShopContext;
 use Nb\LeasingDemoData\Demo\LeaseFixtureLoader;
 use Nb\RealEstateDemoData\Demo\EstateSiteLocationSeeder;
+use Nb\RealEstateDemoData\Demo\EstateSleepingSpaceSeeder;
 use Shopware\Core\Content\Category\CategoryCollection;
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Context;
@@ -39,6 +40,7 @@ final class LeaseUatScenarioRunner
         private readonly SystemConfigService $systemConfigService,
         private readonly ?DemoLeaseSeeder $demoLeaseSeeder,
         private readonly ?EstateSiteLocationSeeder $estateSiteLocationSeeder,
+        private readonly ?EstateSleepingSpaceSeeder $estateSleepingSpaceSeeder,
     ) {
     }
 
@@ -53,10 +55,11 @@ final class LeaseUatScenarioRunner
 
         $this->resetService->reset($context, $io);
         $this->seedCatalogueSiteLocations($context, $io);
+        $this->seedCatalogueSleepingSpaces($context, $io);
 
         if ($definition->mode === LeaseUatScenarioMode::Reset) {
             $io->success(sprintf(
-                'Scenario "%s" reset complete. Environment has no products, orders, or cart locks. Shared site locations are seeded for linking in Admin.',
+                'Scenario "%s" reset complete. Environment has no products, orders, or cart locks. Shared site locations and sleeping areas are seeded for linking in Admin.',
                 $definition->id,
             ));
 
@@ -79,6 +82,21 @@ final class LeaseUatScenarioRunner
         $io->section('Seed shared estate site locations (catalogue only)');
         $count = $this->estateSiteLocationSeeder->seedAll($context, $io);
         $io->note(sprintf('Upserted %d shared site location(s). Not linked to products.', $count));
+    }
+
+    private function seedCatalogueSleepingSpaces(Context $context, SymfonyStyle $io): void
+    {
+        if ($this->estateSleepingSpaceSeeder === null) {
+            $io->warning(
+                'NbRealEstateDemoData sleeping-space seeder unavailable. Install/activate NbRealEstateDemoData to seed shared sleeping areas for Admin linking.',
+            );
+
+            return;
+        }
+
+        $io->section('Seed shared estate sleeping areas (catalogue only)');
+        $count = $this->estateSleepingSpaceSeeder->seedAll($context, $io);
+        $io->note(sprintf('Upserted %d shared sleeping area(s). Not linked to products until lease fixtures assign them.', $count));
     }
 
     private function seed(LeaseUatScenarioDefinition $definition, Context $context, SymfonyStyle $io): ?string
@@ -120,6 +138,11 @@ final class LeaseUatScenarioRunner
             $fixture = $this->leaseFixtureLoader->load($slug);
             if ($fixture->siteLocationKey !== null && $this->estateSiteLocationSeeder !== null) {
                 $this->estateSiteLocationSeeder->seedKey($fixture->siteLocationKey, $context, $io);
+            }
+            if ($this->estateSleepingSpaceSeeder !== null) {
+                foreach ($fixture->sleepingSpaceKeys as $sleepingSpaceKey) {
+                    $this->estateSleepingSpaceSeeder->seedKey($sleepingSpaceKey, $context, $io);
+                }
             }
             $this->demoLeaseSeeder->seed($fixture, $shop, $io);
             $slugToProductId[$slug] = $fixture->ids->productId;

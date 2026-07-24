@@ -25,12 +25,12 @@ final class LeaseUatScenarioRegistryTest extends TestCase
         self::assertSame([], $definition->listingSlugs);
     }
 
-    public function testHbr002ManifestSeedsBaselineFixture(): void
+    public function testHbr002ManifestSeedsBaselineAndCompanionFixtures(): void
     {
         $definition = $this->registry->get('uat-lease-hbr-002');
 
         self::assertSame('LeaseUat-HBR-002', $definition->leaseUatId);
-        self::assertSame(['uat-lease-002'], $definition->listingSlugs);
+        self::assertSame(['uat-lease-003', 'uat-lease-002'], $definition->listingSlugs);
     }
 
     public function testHbrScenarioListingSlugs(): void
